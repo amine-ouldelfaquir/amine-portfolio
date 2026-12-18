@@ -1366,7 +1366,7 @@ html:not([data-theme="light"]) body::before{display:none!important}
 </div>
 </section>
 </main>
-<footer><div class="wrap footer"><div class="brand"><img alt="Monogramme A d’Amine Ould El Faquir" class="mark mark-image" height="42" src="assets/media/amine-a-monogram-final-transparent_06a14f9f.png" width="42" decoding="async"/> AMINE OULD EL FAQUIR</div><span>© 2026 Amine Ould El Faquir — Tous droits réservés</span></div></footer>
+<footer><div class="wrap footer"><div class="brand"><img alt="Monogramme A d’Amine Ould El Faquir" class="mark mark-image" height="42" src="assets/media/amine-a-monogram-final-transparent_06a14f9f.png" width="42" decoding="async"/> AMINE OULD EL FAQUIR</div><span>© 2026 Amine Ould El Faquir — Tous droits réservés</span><span>Statistiques de visites anonymes, sans cookies.</span></div></footer>
 <script>
   /* Thème autonome : indépendant de Three.js et des animations pour rester fiable sur PC et mobile. */
   (() => {
@@ -1697,5 +1697,36 @@ html:not([data-theme="light"]) body::before{display:none!important}
   document.querySelectorAll('[data-document-close]').forEach(button => button.addEventListener('click', () => close(button.closest('.document-modal'))));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') document.querySelectorAll('.document-modal.is-open').forEach(close); });
 })();
-</script></body>
+</script><script data-goatcounter="https://amine-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  function track(path, title) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: path, title: title, event: true });
+    }
+  }
+  var bindings = [
+    ['a[data-cv-open]', 'cv-voir', 'Visualiser CV'],
+    ['a[download]', 'cv-telechargement', 'Télécharger CV'],
+    ['a[href="#projects"]', 'realisations', 'Voir les réalisations'],
+    ['a[href^="mailto:"]', 'contact-email', 'Contact e-mail'],
+    ['a[href*="wa.me"]', 'contact-whatsapp', 'Contact WhatsApp'],
+    ['a[href*="linkedin.com"]', 'contact-linkedin', 'Contact LinkedIn'],
+    ['a[href*="eattobuild.com"]', 'projet-eattobuild', 'Projet EatToBuild'],
+    ['.language-menu a, a[href="./en/"], a[href="../"], a[href="../en/"]', 'langue', 'Changement de langue']
+  ];
+  bindings.forEach(function (b) {
+    document.querySelectorAll(b[0]).forEach(function (el) {
+      el.addEventListener('click', function () { track(b[1], b[2]); });
+    });
+  });
+  var success = document.getElementById('success');
+  if (success && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (success.classList.contains('show')) track('formulaire-envoye', 'Formulaire envoyé');
+    }).observe(success, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+</body>
 </html>
